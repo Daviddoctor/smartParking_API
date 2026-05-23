@@ -15,6 +15,10 @@ app.use((req, res) => {
     res.status(404).json({ status: 'error', message: 'Endpoint no encontrado' });
 });
 
+app.get('/', (req, res) => {
+    res.status(200).json({ status: 'success', message: 'Servidor IoT corriendo' });
+});
+
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
     console.log(`🚀 Servidor IoT corriendo en el puerto ${PORT}`);
