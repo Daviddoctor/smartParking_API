@@ -11,12 +11,12 @@ app.use(express.json());
 
 app.use('/api/mediciones', medicionRoutes);
 
-app.use((req, res) => {
-    res.status(404).json({ status: 'error', message: 'Endpoint no encontrado' });
-});
-
 app.get('/', (req, res) => {
     res.status(200).json({ status: 'success', message: 'Servidor IoT corriendo' });
+});
+
+app.use((req, res) => {
+    res.status(404).json({ status: 'error', message: 'Endpoint no encontrado' });
 });
 
 const PORT = process.env.PORT || 3000;
